@@ -1,0 +1,695 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+:root {
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    
+    /* Paleta Sobria & Gastronómica */
+    --primary: #0f172a;        /* Azul oscuro/pizarra profundo */
+    --accent: #e2e8f0;         /* Gris sutil para bordes */
+    --btn-bg: #ea580c;         /* Naranja gastronómico para acciones */
+    --btn-hover: #c2410c;
+    
+    /* Estados (Badges) */
+    --bg-pending: #fef3c7;     --text-pending: #d97706;
+    --bg-progress: #e0f2fe;    --text-progress: #0284c7;
+    --bg-success: #dcfce7;     --text-success: #15803d;
+    
+    /* Animaciones */
+    --transition: all 0.25s ease-in-out;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   2. NAVBAR / TOPBAR
+   ========================================================================== */
+.topbar {
+    background: var(--primary);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.topbar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 8px;
+}
+
+.topbar nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.topbar nav a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   3. CONTENEDOR Y ENCABEZADO
+   ========================================================================== */
+.contenedor {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.encabezado-pagina h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.encabezado-pagina p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   4. TARJETAS DE RESUMEN (GRID DINÁMICO)
+   ========================================================================== */
+.cards-resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 35px 0;
+}
+
+.cards-resumen article {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -1px rgba(0,0,0,0.01);
+    transition: var(--transition);
+}
+
+/* Efecto dinámico al pasar el cursor */
+.cards-resumen article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+}
+
+.cards-resumen span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cards-resumen strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Destacar la tarjeta de ingresos */
+.cards-resumen article:last-child strong {
+    color: var(--btn-bg);
+}
+
+/* ==========================================================================
+   5. PANEL PRINCIPAL Y TABLA
+   ========================================================================== */
+.panel {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Botón Nuevo Pedido */
+.btn {
+    background: var(--btn-bg);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+}
+
+/* Tabla Estilizada */
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+table th {
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 16px;
+    border-bottom: 1px solid var(--accent);
+    background: #fafafa;
+}
+
+table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Efecto hover en las filas de la tabla */
+table tbody tr {
+    transition: var(--transition);
+}
+
+table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* ==========================================================================
+   6. BADGES DE ESTADO (DINÁMICOS)
+   ========================================================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.warning {
+    background: var(--bg-pending);
+    color: var(--text-pending);
+}
+
+.badge.primary {
+    background: var(--bg-progress);
+    color: var(--text-progress);
+}
+
+.badge.success {
+    background: var(--bg-success);
+    color: var(--text-success);
+}
+/* Identificador visual para la página donde se encuentra el administrador */
+.topbar nav a.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Badge adicional para clientes dados de baja o cuentas inactivas */
+.badge.danger {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* Resaltado leve para las IDs de la tabla */
+table td strong {
+    color: var(--primary);
+    font-size: 13px;
+}
+/* ==========================================================================
+   ESTILOS COMPLEMENTARIOS: GESTIÓN DE CLIENTES
+   ========================================================================== */
+
+/* Layout de dos columnas distribuidas */
+.grid-dos-columnas {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 30px;
+    align-items: start;
+    margin-top: 25px;
+}
+
+/* Formulario */
+.formulario h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 10px;
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--primary);
+    gap: 6px;
+}
+
+.form-grid input[type="text"],
+.form-grid input[type="email"],
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background-color: #fafafa;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.12);
+}
+
+.acciones-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    border-top: 1px solid var(--accent);
+    padding-top: 15px;
+}
+
+.btn.secundario {
+    background-color: #eaeded;
+    color: #555555;
+    text-decoration: none;
+    text-align: center;
+    line-height: 22px;
+}
+
+.btn.secundario:hover {
+    background-color: #d5dbdb;
+}
+
+/* Buscador de Tabla */
+.buscador-tabla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background-color: #fafafa;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+}
+
+.buscador-tabla__campo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.buscador-tabla__campo input {
+    flex: 1;
+    max-width: 400px;
+    padding: 8px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+}
+
+.buscador-tabla__campo input:focus {
+    border-color: var(--primary);
+}
+
+/* Botones en Miniatura dentro de las tablas */
+.acciones-tabla {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.form-inline {
+    display: inline;
+}
+
+.btn-mini {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #f1f5f9;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-mini:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-mini.danger {
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.btn-mini.danger:hover {
+    background-color: #fee2e2;
+}
+
+/* Estilos de información interna de celdas */
+.nombre-destacado {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.info-contacto-celda {
+    display: flex;
+    flex-direction: column;
+}
+
+.correo-texto {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Modificaciones de estados de Alertas en vistas del Dashboard */
+.alerta-login.success {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.alerta-login.error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fee2e2;
+}
+/* ==========================================================================
+   8. COMPONENTE INTERFAZ: GESTIÓN DE CLIENTES (GRID DOS COLUMNAS)
+   ========================================================================== */
+
+/* Layout de dos columnas principales: Formulario a la izquierda, Listado a la derecha */
+.grid-dos-columnas {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 30px;
+    align-items: start;
+    margin-top: 30px;
+}
+
+/* --- Formulario Lateral --- */
+.formulario h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 10px;
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    gap: 6px;
+}
+
+/* Entradas de Datos del Formulario */
+.form-grid input[type="text"],
+.form-grid input[type="email"],
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background-color: #fafafa;
+    color: var(--text-main);
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+    border-color: var(--primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.12);
+}
+
+/* Área de botones del formulario */
+.acciones-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    border-top: 1px solid var(--accent);
+    padding-top: 16px;
+}
+
+.acciones-form .btn {
+    flex: 1;
+    text-align: center;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn.secundario {
+    background-color: #eaeded;
+    color: #555555;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.btn.secundario:hover {
+    background-color: #d5dbdb;
+    color: var(--text-main);
+}
+
+/* --- Panel de Búsqueda Integrado --- */
+.buscador-tabla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+    background-color: #fafafa;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+}
+
+.buscador-tabla__campo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.buscador-tabla__campo input {
+    flex: 1;
+    max-width: 380px;
+    padding: 8px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.buscador-tabla__campo input:focus {
+    border-color: var(--primary);
+    background-color: #ffffff;
+}
+
+.js-buscador-contador {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* --- Estilos de Celdas de la Tabla --- */
+.nombre-destacado {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.info-contacto-celda {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.direccion-texto {
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.correo-texto {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* --- Botones de Acción dentro de la Tabla (Mini) --- */
+.acciones-tabla {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.form-inline {
+    display: inline;
+}
+
+.btn-mini {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #eaeded;
+    color: #444444;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-mini:hover {
+    background-color: #d5dbdb;
+    color: var(--text-main);
+}
+
+.btn-mini.danger {
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.btn-mini.danger:hover {
+    background-color: #fee2e2;
+    color: #7f1d1d;
+}
+
+/* --- Alertas de Éxito / Error de la base de datos --- */
+.alerta-login.success {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.alerta-login.error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fee2e2;
+}
+
+/* --- Adaptación para Dispositivos Móviles --- */
+@media (max-width: 992px) {
+    .grid-dos-columnas {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+/* Responsividad para pantallas medianas o pequeñas */
+@media (max-width: 992px) {
+    .grid-dos-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   7. RESPONSIVIDAD MÓVIL
+   ========================================================================== */
+@media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .topbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+    
+    .contenedor {
+        padding: 20px 15px;
+    }
+}

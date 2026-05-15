@@ -1,0 +1,227 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL (Idéntico a tu Dashboard)
+   ========================================================================== */
+:root {
+  --bg-main: #f4f4f4;        /* El fondo gris claro de tu body */
+  --bg-card: #ffffff;        /* El blanco de tus paneles y tarjetas */
+  --primary: #1f2937;        /* El color oscuro exacto de tu topbar */
+  --text-muted: #666666;     /* Gris para subtítulos y textos secundarios */
+  
+  /* Estados Sobrios */
+  --accent-blue: #0284c7;    /* Azul sutil para el foco dinámico */
+  --bg-error: #fef2f2;
+  --text-error: #991b1b;
+  --border-error: #fee2e2;
+
+  --transition: all 0.25s ease-in-out;
+}
+
+/* Reseteo universal */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilos generales */
+body {
+  font-family: Arial, Helvetica, sans-serif; /* Tu tipografía del dashboard */
+  background: var(--primary); /* Login elegante usando el color de la topbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: var(--primary);
+}
+
+/* Contenedor principal */
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ==========================================================================
+   2. CAJA DEL LOGIN (Mismos bordes y sombras del Dashboard)
+   ========================================================================== */
+.caja {
+  background: var(--bg-card);
+  border-radius: 12px; /* Mismo radio de tus paneles */
+  box-shadow: 0 4px 10px rgba(0,0,0,.25); /* Sombra adaptada para fondo oscuro */
+  width: 100%;
+  max-width: 400px; 
+  padding: 35px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Formulario interno */
+#frmLogin {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* Logo institucional */
+.caja img {
+  width: 80px;
+  height: auto;
+  margin: 0 auto 15px auto;
+}
+
+/* Títulos */
+.caja h1 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+
+.caja p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* Etiquetas del formulario */
+.caja label[for="txtUser"],
+.caja label[for="txtPass"] {
+  text-align: left;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--primary);
+  margin-top: 14px;
+}
+
+/* Inputs de texto (Estilo limpio del Dashboard) */
+.caja input[type="text"],
+.caja input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background-color: #fafafa;
+  transition: var(--transition);
+}
+
+/* Foco dinámico sobrio */
+.caja input:focus {
+  border-color: var(--primary);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.12);
+}
+
+/* ==========================================================================
+   3. ENLACES Y CHECKBOX (Distribución limpia)
+   ========================================================================== */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.links a {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.links a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.chkMostrar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chkMostrar input {
+  cursor: pointer;
+  accent-color: var(--primary); /* El checkbox nativo adopta el color oscuro */
+}
+
+.chkMostrar label {
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ==========================================================================
+   4. BOTONES (Mismo esquema sobrio del Dashboard)
+   ========================================================================== */
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* Botón Ingresar (Color oscuro institucional de la Topbar) */
+#btnPrimary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+#btnPrimary:hover {
+  background: #111827; /* Un tono más oscuro al pasar el cursor */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Botón Cancelar (Gris neutro y limpio) */
+#btnSecondary {
+  background: #eaeded;
+  color: #555555;
+}
+
+#btnSecondary:hover {
+  background: #d5dbdb;
+}
+
+/* ==========================================================================
+   5. MENSAJES DE ERROR DE PHP
+   ========================================================================== */
+.alerta-login {
+  background: var(--bg-error);
+  color: var(--text-error);
+  border: 1px solid var(--border-error);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  text-align: left;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(-10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
